@@ -13,6 +13,14 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * Coordonnées nécessaires pour contacter le client au sujet d'une commande.
+ *
+ * <p>Aucun compte client n'est créé ; le client est associé à ses commandes
+ * par la relation définie dans {@link Commande}.</p>
+ *
+ * <p><strong>Références fonctionnelles :</strong> UC6, US06 et critère R-07.</p>
+ */
 @Entity
 @Table(name = "client")
 @Getter
@@ -34,6 +42,7 @@ public class Client {
     @Column(name = "telephone", length = 50)
     private String telephone;
 
+    /** Commandes rattachées à ce client, sans cascade de suppression. */
     @OneToMany(mappedBy = "client")
     private List<Commande> commandes = new ArrayList<>();
 }

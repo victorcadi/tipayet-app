@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head>
+<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TiPayet — Espace gérant</title>
@@ -82,8 +82,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
+</head><body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
     <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-12">
       <p class="font-headline text-title-md text-light-primary" data-design-text-token="title-md">TiPayet</p>
@@ -95,7 +94,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <nav aria-label="Navigation gérant">
         <ul class="flex flex-col gap-gutter-12 list-none p-0 m-0">
           <li>
-            <a href="../gerant-commandes/Commandes.html" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md min-h-[72px] flex items-center justify-between gap-gutter-12 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <a th:href="@{/gerant/commandes}" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md min-h-[72px] flex items-center justify-between gap-gutter-12 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
               <div class="flex items-center gap-gutter-12">
                 <span class="w-11 h-11 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0" aria-hidden="true">
                   <span class="material-symbols-outlined text-[22px]">receipt_long</span>
@@ -107,7 +106,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </li>
 
           <li>
-            <a href="../gerant-menu-du-jour/MenuDuJourGerant.html" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md min-h-[72px] flex items-center justify-between gap-gutter-12 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <a th:href="@{/gerant/plats}" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md min-h-[72px] flex items-center justify-between gap-gutter-12 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
               <div class="flex items-center gap-gutter-12">
                 <span class="w-11 h-11 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0" aria-hidden="true">
                   <span class="material-symbols-outlined text-[22px]">restaurant</span>

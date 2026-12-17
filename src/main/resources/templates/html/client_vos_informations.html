@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head>
+<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TiPayet — Vos informations</title>
@@ -82,8 +82,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
+</head><body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
     <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-12">
       <p class="font-headline text-title-md text-light-primary" data-design-text-token="title-md">TiPayet</p>
@@ -95,7 +94,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Pour préparer votre commande</p>
       </section>
 
-      <form action="../client-commande-confirmee/CommandeConfirmee.html" class="flex-1 flex flex-col justify-between gap-gutter-lg">
+      <form th:action="@{/commande}" method="post" class="flex-1 flex flex-col justify-between gap-gutter-lg">
         <div class="flex flex-col gap-gutter-md">
           <label for="client-prenom" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Prénom *</span>
@@ -117,7 +116,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
             <span data-design-text-token="label-lg">Valider ma commande</span>
           </button>
-          <a href="../client-menu-du-jour/MenuDuJour.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
+          <a th:href="@{/}" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
             <span data-design-text-token="label-lg">Retour au menu</span>
           </a>
         </div>

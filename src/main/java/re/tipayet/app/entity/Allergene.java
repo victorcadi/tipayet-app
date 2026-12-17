@@ -13,6 +13,14 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+/**
+ * Information d'allergène saisie par le gérant pour un plat.
+ *
+ * <p>L'allergène appartient à un seul {@link Plat}. L'application n'invente
+ * pas de libellé et affiche uniquement les données enregistrées.</p>
+ *
+ * <p><strong>Références fonctionnelles :</strong> UC13, US16 et critère R-16.</p>
+ */
 @Entity
 @Table(name = "allergene")
 @Getter
@@ -34,6 +42,7 @@ public class Allergene {
     @Column(name = "description")
     private String description;
 
+    /** Plat propriétaire ; chargé à la demande pour limiter les lectures inutiles. */
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "plat_idplat", nullable = false)
     private Plat plat;

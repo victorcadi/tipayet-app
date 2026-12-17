@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="fr"><head>
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TiPayet — Menu du jour</title>
@@ -81,7 +83,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <style>@media(min-width:900px){body>div[data-stitch-vh]{max-width:1100px}.client-menu-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:start}.cart-summary{display:block;position:sticky;top:24px}}.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -89,17 +91,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <p class="font-headline text-title-md text-light-primary" data-design-text-token="title-md">TiPayet</p>
     </header>
 
-    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md"><div class="client-menu-layout"><div class="client-menu-content">
       <section aria-labelledby="page-title" class="flex flex-col gap-gutter-xs">
         <h1 id="page-title" class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Menu du jour</h1>
         <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Cuisine maison · Commande à emporter</p>
       </section>
 
       <nav aria-label="Filtres du menu" class="flex items-center gap-gutter-sm">
-        <button type="button" aria-pressed="true" data-component-id="button-filter-active" data-component-type="button" data-component-variant="primary" class="min-h-[44px] px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <button type="button" aria-pressed="true" id="filter-today" data-component-id="button-filter-active" data-component-type="button" data-component-variant="primary" class="min-h-[44px] px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
           <span data-design-text-token="label-md">Aujourd&#39;hui</span>
         </button>
-        <button type="button" aria-pressed="false" data-component-id="button-filter-inactive" data-component-type="button" data-component-variant="tertiary" class="min-h-[44px] px-5 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <button type="button" aria-pressed="false" id="filter-all" data-component-id="button-filter-inactive" data-component-type="button" data-component-variant="tertiary" class="min-h-[44px] px-5 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
           <span data-design-text-token="label-md">Nos plats</span>
         </button>
       </nav>
@@ -107,76 +109,57 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section aria-labelledby="section-plats" class="flex flex-col gap-gutter-12">
         <h2 id="section-plats" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Les plats du jour</h2>
 
-        <ul class="flex flex-col gap-gutter-12 list-none p-0 m-0">
-          <li>
-            <a href="../client-detail-plat/CariPoulet.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-12 flex items-start gap-gutter-12 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuiCxbGY2Zw6pP1Ey4TrFRL1TU3ZIH15y5g0Znrn5EMs-2X0tBoWd-lXTOAXhJ9KBHyaXaweA0XquMAcV5RYhJwejsXSUPR2r50SlMjVGpnGyv6jQ5L4VvqR0MhwCtdTPbgs2JvtBxi4fKsXTt_I_8DOiKNbx66qirhwcZD1yDxkxG98DwqlfAqPB3B26qpPxzBSAKb9fE5Oe-O6xp2JSdtHrvtjgm0Jq-T7OXWY5IhSpc6Qc4" alt="Cari poulet" class="w-24 h-24 rounded object-cover shrink-0">
+        <ul class="flex flex-col gap-gutter-12 list-none p-0 m-0"><li th:if="${#lists.isEmpty(plats)}">Aucun plat n’est proposé pour le moment.</li><li th:each="plat : ${plats}" th:attr="data-available=${plat.estdispolible == true and plat.estactif == true}">
+            <a th:href="@{/plats/{id}(id=${plat.idplat})}" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-12 flex items-start gap-gutter-12 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <img th:src="${plat.photo != null and !#strings.isEmpty(plat.photo) ? plat.photo : '/images/plat-placeholder.svg'}" th:alt="${plat.nom}" class="w-24 h-24 rounded object-cover shrink-0">
               <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
-                <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Cari poulet</h3>
-                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Poulet mijoté · riz blanc · grains rouges</p>
-                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Allergènes : à confirmer par le gérant</p>
+                <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm" th:text="${plat.nom}">Plat</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm" th:text="${plat.description}">Description</p><p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Allergènes : <span th:each="a,iter : ${plat.allergenes}" th:text="|${a.libelle}${!iter.last ? ', ' : ''}|"></span><span th:if="${#lists.isEmpty(plat.allergenes)}">non renseignés</span></p>
                 <div class="flex items-center justify-between pt-gutter-xs">
-                  <span class="font-label text-label-sm text-light-success" data-design-text-token="label-sm">Disponible</span>
-                  <span class="font-title text-title-sm text-light-primary tabular-nums" data-design-text-token="title-sm">9,50 €</span>
+                  <span th:class="${plat.estdispolible == true ? 'font-label text-label-sm text-light-success' : 'font-label text-label-sm text-light-error'}" data-design-text-token="label-sm" th:text="${plat.estdispolible == true ? 'Disponible' : 'Épuisé'}">Disponible</span>
+                  <span class="font-title text-title-sm text-light-primary tabular-nums" data-design-text-token="title-sm" th:text="|${#numbers.formatDecimal(plat.prix,1,2)} €|">0,00 €</span>
                 </div>
               </div>
             </a>
-          </li>
-
-          <li>
-            <a href="../client-detail-plat/CariPoulet.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-12 flex items-start gap-gutter-12 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlawud8SWChUgHaSdg9ZMSX_CWfcq9hn14Jfcrjuu2yXCou8DuA8kQiffWn7hYVXdNZaJ0CumMWIsno6ca-dDCgJTRQDx2vVjze5xFzK9xGxCJpqwqHbCJbt6ljRQY_QUyaJEP0w77DxlseQEIFuNE6ONjIo4dYOoZDbVWfPMbFx2DkCQhkGMfhhsUUdooAjg1P07mWHyHC5PRF-zlMkBf0r-DFbtZj6lqBu25k0dMimCVanEiFKi2bGg" alt="Rougail saucisse" class="w-24 h-24 rounded object-cover shrink-0">
-              <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
-                <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Rougail saucisse</h3>
-                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Saucisse fumée · sauce tomate · riz</p>
-                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Allergènes : étiquettes fournisseur à vérifier</p>
-                <div class="flex items-center justify-between pt-gutter-xs">
-                  <span class="font-label text-label-sm text-light-success" data-design-text-token="label-sm">Disponible</span>
-                  <span class="font-title text-title-sm text-light-primary tabular-nums" data-design-text-token="title-sm">10,00 €</span>
-                </div>
-              </div>
-            </a>
-          </li>
-
-          <li>
-            <a href="../client-detail-plat/CariPoulet.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-12 flex items-start gap-gutter-12 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrALzkAxhi_ceXxY2B6xTQUaRFXGslstpmz5IL6szzkakwea6stjAFQmHwvvnOinLPNUyvHHM1CYbS7C2fDShtpcec80BTFUTI9nhOhX4n9usUJSFSmNUWfaqhBNOQXKnd18fkNJ89sZUCU1awKfLBiZV9HIQ4AFuWcF63_5djPvp3UOwPjwK2WknP-MhHy_DRQyS34IvbCxNGVDW4o74Xpi0ugXm_p9kRr31L9I71mcWh8cTAQWdES5mg" alt="Poisson du jour" class="w-24 h-24 rounded object-cover shrink-0">
-              <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
-                <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Poisson du jour</h3>
-                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Poisson du jour · riz · lentilles</p>
-                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Poisson (présent) · autres allergènes à confirmer</p>
-                <div class="flex items-center justify-between pt-gutter-xs">
-                  <span class="font-label text-label-sm text-light-success" data-design-text-token="label-sm">Disponible</span>
-                  <span class="font-title text-title-sm text-light-primary tabular-nums" data-design-text-token="title-sm">11,00 €</span>
-                </div>
-              </div>
-            </a>
-          </li>
-
-          <li>
-            <a href="../client-detail-plat/CariPoulet.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-12 flex items-start gap-gutter-12 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDLwHLqQ-RACC5ksS4Pp5QPKChJ4HpeGU-OuDOPJKA7qzk4yLnl-kS8BYa6j-UmAdfjGmBCeHBYYJ1AqKYWP-6zg0MsjQN6GiUpxNRJdtTqxXYKFyBFzvkutOufGPNOlhgrPLK9AXu3oCYlEeDqQa92OgioJZN7Npzh3EKUvmHM5hLSq0iTQMLvQDOxRXfDGJav1O5LMNY2nVIF_ctZE9V4t3Hpkl6vF6-tIv3qfC72yOR4FxU" alt="Cari légumes" class="w-24 h-24 rounded object-cover shrink-0">
-              <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
-                <h3 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Cari légumes</h3>
-                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Légumes mijotés · pois chiches · riz</p>
-                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Allergènes : recette à confirmer</p>
-                <div class="flex items-center justify-between pt-gutter-xs">
-                  <span class="font-label text-label-sm text-light-success" data-design-text-token="label-sm">Disponible</span>
-                  <span class="font-title text-title-sm text-light-primary tabular-nums" data-design-text-token="title-sm">8,50 €</span>
-                </div>
-              </div>
-            </a>
-          </li>
+          </li></ul>
+      </section></div>
+      <aside class="cart-summary hidden lg:block bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md" aria-labelledby="cart-summary-title">
+        <h2 id="cart-summary-title" class="font-title text-title-md text-light-on-surface">Mon panier</h2>
+        <p th:if="${#maps.isEmpty(lignesPanier)}" class="font-body text-body-sm text-light-on-surface-variant">Votre panier est vide.</p>
+        <ul th:if="${!#maps.isEmpty(lignesPanier)}" class="flex flex-col gap-gutter-xs list-none p-0 m-0">
+          <li th:each="plat : ${platsPanier}" class="font-body text-body-sm text-light-on-surface-variant"><span th:text="${plat.nom}">Plat</span> × <span th:text="${lignesPanier.get(plat.idplat)}">1</span></li>
         </ul>
-      </section>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Total : <strong class="text-light-primary" th:text="|${#numbers.formatDecimal(totalPanier,1,2)} €|">0,00 €</strong></p>
+        <a th:href="@{/panier}" class="w-full inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">Voir mon panier</a>
+      </aside></div>
     </main>
 
     <footer class="px-gutter-md pb-gutter-lg pt-gutter-sm">
-      <a href="../client-mon-panier/MonPanier.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
-        <span data-design-text-token="label-lg">Voir mon panier · 2 articles</span>
+      <a th:href="@{/panier}" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
+        <span data-design-text-token="label-lg">Voir mon panier · <span th:text="|${nombreArticlesPanier} articles|">0 articles</span></span>
       </a>
     </footer>
   </div>
 
 
-</body></html>
+<script>
+const cards=[...document.querySelectorAll("li[data-available]")];
+const today=document.getElementById("filter-today");
+const all=document.getElementById("filter-all");
+const selectedClasses=["bg-light-primary","text-light-on-primary"];
+const unselectedClasses=["bg-light-surface-container-lowest","text-light-on-surface","border","border-light-outline"];
+function updateFilterButton(button, selected) {
+  button.setAttribute("aria-pressed", String(selected));
+  button.classList.remove(...selectedClasses,...unselectedClasses);
+  button.classList.add(...(selected ? selectedClasses : unselectedClasses));
+}
+function filter(showToday) {
+  cards.forEach(card => { card.hidden = false; });
+  updateFilterButton(today, showToday);
+  updateFilterButton(all, !showToday);
+}
+today.addEventListener("click", () => filter(true));
+all.addEventListener("click", () => filter(false));
+filter(true);
+</script></body>
+</html>

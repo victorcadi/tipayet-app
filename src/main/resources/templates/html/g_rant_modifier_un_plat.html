@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fr"><head>
+<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TiPayet — Modifier un plat</title>
@@ -82,8 +82,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
+</head><body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
     <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-12">
       <p class="font-headline text-title-md text-light-primary" data-design-text-token="title-md">TiPayet</p>
@@ -91,39 +90,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
       <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Modifier un plat</h1>
+      <p role="alert" th:if="${erreur}" th:text="${erreur}" class="font-body text-body-md text-light-error"></p>
 
-      <form action="../gerant-menu-du-jour/MenuDuJourGerant.html" class="flex-1 flex flex-col justify-between gap-gutter-lg">
+      <form th:action="@{/gerant/plats/{id}(id=${plat.idplat})}" method="post" enctype="multipart/form-data" class="flex-1 flex flex-col justify-between gap-gutter-lg">
         <div class="flex flex-col gap-gutter-md">
           <div class="flex items-center gap-gutter-md">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuiCxbGY2Zw6pP1Ey4TrFRL1TU3ZIH15y5g0Znrn5EMs-2X0tBoWd-lXTOAXhJ9KBHyaXaweA0XquMAcV5RYhJwejsXSUPR2r50SlMjVGpnGyv6jQ5L4VvqR0MhwCtdTPbgs2JvtBxi4fKsXTt_I_8DOiKNbx66qirhwcZD1yDxkxG98DwqlfAqPB3B26qpPxzBSAKb9fE5Oe-O6xp2JSdtHrvtjgm0Jq-T7OXWY5IhSpc6Qc4" alt="Photo actuelle de Cari poulet" class="w-24 h-24 rounded object-cover border border-light-outline-variant shrink-0">
-            <button type="button" data-component-id="button-outline" data-component-type="button" data-component-variant="tertiary" class="flex-1 inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <img th:src="${plat.photo != null and !#strings.isEmpty(plat.photo) ? plat.photo : '/images/plat-placeholder.svg'}" th:alt="|Photo actuelle de ${plat.nom}|" class="w-24 h-24 rounded object-cover border border-light-outline-variant shrink-0">
+            <input id="photoFile" type="file" name="photoFile" accept="image/png,image/jpeg" class="hidden"><button type="button" onclick="document.getElementById('photoFile').click()" data-component-id="button-outline" data-component-type="button" data-component-variant="tertiary" class="flex-1 inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
               <span data-design-text-token="label-md">Changer la photo</span>
             </button>
           </div>
 
           <label for="plat-nom" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nom du plat</span>
-            <input id="plat-nom" name="nom" type="text" value="Cari poulet" class="w-full min-h-[44px] px-gutter-12 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+            <input id="plat-nom" name="nom" type="text" required th:value="${plat.nom}" class="w-full min-h-[44px] px-gutter-12 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
           </label>
 
           <label for="plat-prix" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Prix</span>
-            <input id="plat-prix" name="prix" type="text" inputmode="decimal" value="9,50" class="w-full min-h-[44px] px-gutter-12 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
+            <input id="plat-prix" name="prix" type="number" step="0.01" min="0.01" required th:value="${plat.prix}" class="w-full min-h-[44px] px-gutter-12 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">
           </label>
 
           <label for="plat-description" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Description</span>
-            <textarea id="plat-description" name="description" rows="2" class="w-full px-gutter-12 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">Poulet mijoté, riz blanc, grains rouges</textarea>
+            <textarea id="plat-description" name="description" rows="2" th:text="${plat.description}" class="w-full px-gutter-12 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">Description</textarea>
           </label>
 
           <label for="plat-allergenes" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Allergènes</span>
-            <textarea id="plat-allergenes" name="allergenes" rows="2" class="w-full px-gutter-12 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">À confirmer par le gérant</textarea>
+            <textarea id="plat-allergenes" name="allergenesSaisis" rows="2" th:text="${allergenesSaisis}" class="w-full px-gutter-12 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-light-primary focus:outline-none">À confirmer par le gérant</textarea>
           </label>
         </div>
 
         <div class="pb-gutter-sm flex flex-col gap-gutter-12">
-          <a href="../gerant-menu-du-jour/MenuDuJourGerant.html" data-component-id="button-outline" data-component-type="button" data-component-variant="tertiary" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <a th:href="@{/gerant/plats}" data-component-id="button-outline" data-component-type="button" data-component-variant="tertiary" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-light-surface-container-lowest text-light-on-surface border border-light-outline font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
             <span data-design-text-token="label-lg">Retour</span>
           </a>
           <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
@@ -135,4 +135,4 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
 
-</body></html>
+<script>document.getElementById("photoFile").addEventListener("change",e=>{const f=e.target.files[0];if(f){const img=document.querySelector("img");img.src=URL.createObjectURL(f);img.alt=f.name}});</script></body></html>

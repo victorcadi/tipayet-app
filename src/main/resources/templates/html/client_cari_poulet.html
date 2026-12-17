@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="fr"><head>
+<!doctype html><html lang="fr" xmlns:th="http://www.thymeleaf.org"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TiPayet — Cari poulet</title>
+  <title th:text="|${plat.nom} — TiPayet|">TiPayet</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -82,8 +82,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
-</head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
+</head><body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
     <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-12">
       <p class="font-headline text-title-md text-light-primary" data-design-text-token="title-md">TiPayet</p>
@@ -92,55 +91,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
       <section aria-labelledby="dish-title" class="flex flex-col gap-gutter-xs">
         <div class="flex items-center justify-between gap-gutter-sm">
-          <h1 id="dish-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Cari poulet</h1>
-          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-3 py-1 rounded-full bg-light-success-container text-light-on-success-container border border-light-success font-label text-label-sm shrink-0">
-            <span data-design-text-token="label-sm">Disponible</span>
+          <h1 id="dish-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg" th:text="${plat.nom}">Plat</h1>
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" th:class="${plat.estdispolible == true ? 'inline-flex items-center px-3 py-1 rounded-full bg-light-success-container text-light-on-success-container border border-light-success font-label text-label-sm shrink-0' : 'inline-flex items-center px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container border border-light-error font-label text-label-sm shrink-0'}" class="inline-flex items-center px-3 py-1 rounded-full bg-light-success-container text-light-on-success-container border border-light-success font-label text-label-sm shrink-0">
+            <span data-design-text-token="label-sm" th:text="${plat.estdispolible == true ? 'Disponible' : 'Épuisé'}">Disponible</span>
           </span>
         </div>
         <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fait maison · Préparé aujourd&#39;hui</p>
       </section>
 
-      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDuiCxbGY2Zw6pP1Ey4TrFRL1TU3ZIH15y5g0Znrn5EMs-2X0tBoWd-lXTOAXhJ9KBHyaXaweA0XquMAcV5RYhJwejsXSUPR2r50SlMjVGpnGyv6jQ5L4VvqR0MhwCtdTPbgs2JvtBxi4fKsXTt_I_8DOiKNbx66qirhwcZD1yDxkxG98DwqlfAqPB3B26qpPxzBSAKb9fE5Oe-O6xp2JSdtHrvtjgm0Jq-T7OXWY5IhSpc6Qc4" alt="Cari poulet accompagné de riz blanc, grains rouges et rougail tomate" class="w-full h-56 rounded-md object-cover border border-light-outline-variant">
+      <img th:src="${plat.photo != null and !#strings.isEmpty(plat.photo) ? plat.photo : '/images/plat-placeholder.svg'}" th:alt="${plat.nom}" class="w-full h-56 rounded-md object-cover border border-light-outline-variant">
 
       <section class="flex flex-col gap-gutter-sm">
         <div class="flex items-baseline justify-between gap-gutter-sm">
-          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Cari poulet</h2>
-          <p class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">9,50 €</p>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" th:text="${plat.nom}">Plat</h2>
+          <p class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md" th:text="|${#numbers.formatDecimal(plat.prix,1,2)} €|">0,00 €</p>
         </div>
-        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-          Poulet mijoté aux épices, accompagné de riz blanc, de grains rouges et de rougail tomate.
-        </p>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md" th:text="${plat.description}">Description</p>
       </section>
 
       <section aria-labelledby="allergenes-heading" class="flex flex-col gap-gutter-xs">
         <h2 id="allergenes-heading" class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Allergènes</h2>
-        <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
-          À CONFIRMER PAR LE GÉRANT : vérifier la recette exacte, les ingrédients et les étiquettes fournisseurs avant publication.
-        </p>
+        <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm"><span th:each="a,iter : ${plat.allergenes}" th:text="|${a.libelle}${!iter.last ? ', ' : ''}|"></span><span th:if="${#lists.isEmpty(plat.allergenes)}">non renseignés</span></p>
       </section>
 
       <div class="flex justify-center pt-gutter-sm">
-        <div role="group" aria-label="Quantité de Cari poulet" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-gutter-md">
-          <button type="button" aria-label="Diminuer la quantité" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-title text-title-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <div role="group" th:attr="aria-label=|Quantité de ${plat.nom}|" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-gutter-md">
+          <button id="quantity-down" type="button" aria-label="Diminuer la quantité" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-title text-title-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
             <span aria-hidden="true">−</span>
           </button>
-          <span class="min-w-[28px] text-center font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">1</span>
-          <button type="button" aria-label="Augmenter la quantité" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-title text-title-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span id="dish-quantity" class="min-w-[28px] text-center font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">1</span>
+          <button id="quantity-up" type="button" aria-label="Augmenter la quantité" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-title text-title-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
             <span aria-hidden="true">+</span>
           </button>
         </div>
       </div>
     </main>
 
-    <footer class="px-gutter-md pb-gutter-lg pt-gutter-sm flex flex-col gap-gutter-12">
-      <a href="../client-mon-panier/MonPanier.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+    <footer class="px-gutter-md pb-gutter-lg pt-gutter-sm flex flex-col gap-gutter-12"><form th:if="${plat.estdispolible == true}" th:action="@{/panier/ajouter/{id}(id=${plat.idplat})}" method="post"><input id="cart-quantity" type="hidden" name="quantite" value="1">
+      <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
         <span data-design-text-token="label-lg">Ajouter au panier</span>
-      </a>
-      <a href="../client-menu-du-jour/MenuDuJour.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
+      </button></form>
+      <a th:href="@{/}" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
         <span data-design-text-token="label-lg">Retour au menu</span>
       </a>
     </footer>
   </div>
 
 
-</body></html>
+<script>const q=document.getElementById("dish-quantity"),hidden=document.getElementById("cart-quantity");function setq(n){const value=Math.max(1,Math.min(99,n));q.textContent=String(value);if(hidden)hidden.value=value}document.getElementById("quantity-down").onclick=()=>setq(parseInt(q.textContent,10)-1);document.getElementById("quantity-up").onclick=()=>setq(parseInt(q.textContent,10)+1);</script></body></html>

@@ -9,7 +9,7 @@ Développer l'application web TiPayet existante, simplement et sans réécriture
 - Les templates de `src/main/resources/templates/html/` proviennent de Stitch à partir des maquettes Figma : les conserver et les connecter à Thymeleaf plutôt que les refaire sans raison.
 
 ## Décisions fonctionnelles impératives
-- Pas de créneau de retrait : le client saisit prénom, nom et téléphone ; e-mail facultatif.
+- Pas de créneau de retrait. Le client saisit uniquement prénom, nom et téléphone ; aucun e-mail n'est demandé.
 - Afficher au client : « Dès que votre commande sera prête, le gérant vous appellera au numéro indiqué. »
 - Paiement en espèces sur place ; aucun paiement en ligne.
 - Plat disponible = commandable ; plat épuisé = non commandable. La disponibilité doit être vérifiée côté serveur au moment de la validation.
@@ -19,7 +19,8 @@ Développer l'application web TiPayet existante, simplement et sans réécriture
 ## Règles de développement
 - Commencer par examiner le code existant avant toute modification.
 - Ne pas recréer le projet, changer de framework ou réécrire tous les templates.
-- Conserver Maven, Java, Spring Boot, Spring MVC, Thymeleaf, Spring Security et PostgreSQL en place, sauf problème démontré.
+- Conserver Maven, Java, Spring Boot, Spring MVC, Thymeleaf, Spring Security et PostgreSQL en place, sauf problème démontré. Le profil `dev` utilise PostgreSQL local ; le profil `prod` utilise Neon.
+- Le compte gérant local du profil dev est fourni par `application-dev.properties`, fichier local exclu de Git. Aucun compte de production n'est créé par défaut ; ses identifiants sont fournis par un mécanisme de secrets d'environnement.
 - Ne pas ajouter de dépendance sans expliquer sa nécessité. Des dépendances de test existent déjà dans `pom.xml` ; vérifier avant d'en ajouter.
 - Vérifier l'usage de Spring Data REST, OAuth2 Client et Springdoc avant de les supprimer ou de les étendre.
 - Préférer de petites modifications ciblées et réutiliser les entités, repositories, controllers et vues existants.
@@ -31,7 +32,7 @@ Développer l'application web TiPayet existante, simplement et sans réécriture
 - Pour chaque tâche : limiter le périmètre, indiquer les fichiers modifiés et les vérifications manuelles possibles. Ne pas traiter des évolutions hors demande.
 
 ## Tests
-La recette manuelle est décrite dans `07-cahier-de-recette.md`. Les tests automatisés sont un bonus traité séparément. Ne pas consacrer une tâche de développement fonctionnel à une suite de tests exhaustive, ni ajouter des dépendances de test avant vérification de l'existant.
+La recette manuelle est décrite dans `07-cahier-de-recette.md`. Les tests automatisés sont obligatoires pour les comportements métier et de sécurité ; utiliser les dépendances déjà présentes et lancer `scripts/verify.ps1` en profil dev. Les tests ne remplacent pas la recette manuelle.
 
 ## Méthode de travail
 Une tâche à la fois : audit court, modification ciblée, compilation, résumé concis. Ne pas démarrer une refactorisation générale sans demande explicite.
