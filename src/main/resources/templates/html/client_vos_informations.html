@@ -92,6 +92,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section aria-labelledby="info-title" class="flex flex-col gap-gutter-xs">
         <h1 id="info-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Vos informations</h1>
         <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Pour préparer votre commande</p>
+        <p class="font-body text-body-md text-light-on-surface-variant">Dès que votre commande sera prête, le gérant vous appellera au numéro indiqué.</p>
       </section>
 
       <form th:action="@{/commande}" method="post" class="flex-1 flex flex-col justify-between gap-gutter-lg">

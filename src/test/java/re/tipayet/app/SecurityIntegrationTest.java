@@ -15,7 +15,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest @AutoConfigureMockMvc @ActiveProfiles("dev")
+@SpringBootTest @AutoConfigureMockMvc @ActiveProfiles("test")
 class SecurityIntegrationTest {
     @Autowired MockMvc mvc;
     @Autowired UserDetailsService userDetailsService;
@@ -28,7 +28,7 @@ class SecurityIntegrationTest {
     @Test @WithMockUser(roles="GERANT") void managerCanOpenOrders() throws Exception {mvc.perform(get("/gerant/commandes")).andExpect(status().isOk());}
     @Test @WithMockUser(roles="GERANT") void managerFormRendersCsrfToken() throws Exception {mvc.perform(get("/gerant/plats/nouveau")).andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("name=\"_csrf\"")));}
     @Test @WithMockUser(roles="GERANT") void managerPostRequiresCsrf() throws Exception {mvc.perform(post("/gerant/commandes/999/prete")).andExpect(status().isForbidden());}
-    @Test void devCredentialsAuthenticateUsingEncodedPassword() throws Exception {
+    @Test void testCredentialsAuthenticateUsingEncodedPassword() throws Exception {
         var stored=userDetailsService.loadUserByUsername(adminUsername);
         org.junit.jupiter.api.Assertions.assertNotEquals(adminPassword,stored.getPassword());
         org.junit.jupiter.api.Assertions.assertTrue(passwordEncoder.matches(adminPassword,stored.getPassword()));

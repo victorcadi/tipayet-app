@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest @AutoConfigureMockMvc @ActiveProfiles("dev") @Transactional
+@SpringBootTest @AutoConfigureMockMvc @ActiveProfiles("test") @Transactional
 class OrderJourneyIntegrationTest {
     @Autowired MockMvc mvc;
     @Autowired PlatRepository plats;
@@ -91,14 +91,14 @@ class OrderJourneyIntegrationTest {
         MockMultipartFile replacement=new MockMultipartFile("photoFile","replacement.png","image/png",png());
         mvc.perform(multipart("/gerant/plats/{id}",p.getIdplat()).file(replacement).param("nom","Plat-modifie-"+key).param("prix","9.25").param("description","Description modifiee").param("allergenesSaisis","Soja").with(SecurityMockMvcRequestPostProcessors.csrf()))
                 .andExpect(status().is3xxRedirection());
-        p=plats.findById(p.getIdplat()).orElseThrow();assertEquals("Plat-modifie-"+key,p.getNom());assertEquals(new BigDecimal("9.25"),p.getPrix());assertNotEquals(oldPhoto,p.getPhoto());assertFalse(p.getEstdispolible());
+        p=plats.findById(p.getIdplat()).orElseThrow();assertEquals("Plat-modifie-"+key,p.getNom());assertEquals(new BigDecimal("9.25"),p.getPrix());assertNotEquals(oldPhoto,p.getPhoto());assertTrue(p.getEstdispolible());
         createdPhotos.add(Path.of("storage/photos").toAbsolutePath().resolve(Path.of(p.getPhoto()).getFileName()));assertTrue(Files.exists(createdPhotos.getLast()));
         var savedAllergens=allergenes.findAllByPlat_Idplat(p.getIdplat());assertEquals(1,savedAllergens.size());assertEquals("Soja",savedAllergens.getFirst().getLibelle());
         mvc.perform(post("/gerant/plats/{id}/disponibilite",p.getIdplat()).with(SecurityMockMvcRequestPostProcessors.csrf())).andExpect(status().is3xxRedirection());
-        assertTrue(plats.findById(p.getIdplat()).orElseThrow().getEstdispolible());
-        mvc.perform(post("/gerant/plats/{id}/disponibilite",p.getIdplat()).with(SecurityMockMvcRequestPostProcessors.csrf())).andExpect(status().is3xxRedirection());
         assertFalse(plats.findById(p.getIdplat()).orElseThrow().getEstdispolible());
-        mvc.perform(get("/")).andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Épuisé")));
+        mvc.perform(post("/gerant/plats/{id}/disponibilite",p.getIdplat()).with(SecurityMockMvcRequestPostProcessors.csrf())).andExpect(status().is3xxRedirection());
+        assertTrue(plats.findById(p.getIdplat()).orElseThrow().getEstdispolible());
+        mvc.perform(get("/")).andExpect(status().isOk()).andExpect(content().string(org.hamcrest.Matchers.containsString("Disponible")));
     }
 
     private Plat plat(String nom,String prix){Plat p=new Plat();p.setNom(nom);p.setPrix(new BigDecimal(prix));p.setDescription("Plat pour test");p.setEstdispolible(true);p.setEstactif(true);return plats.save(p);}

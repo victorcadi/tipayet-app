@@ -92,6 +92,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section aria-labelledby="confirm-title" class="flex flex-col gap-gutter-xs">
         <h1 id="confirm-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Commande confirmée !</h1>
         <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Votre commande a bien été enregistrée.</p>
+        <p class="font-label text-label-md text-light-on-surface-variant">Référence : <span th:text="${commande.reference}">TP-000000000000</span></p>
+        <p class="font-body text-body-md text-light-on-surface-variant">Paiement en espèces au snack.</p>
       </section>
 
       <div class="pb-gutter-sm">
