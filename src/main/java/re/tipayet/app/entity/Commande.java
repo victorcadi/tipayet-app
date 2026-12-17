@@ -1,41 +1,38 @@
 package re.tipayet.app.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.Id;
-import jakarta.persistence.IdClass;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "commandes")
-@IdClass(CommandeId.class)
 @Getter
 @Setter
 @NoArgsConstructor
 public class Commande {
 
-    @Column(name = "quantite")
-    private Integer quantite;
-
     @Id
-    @Column(name = "plat_idplat")
-    private Integer platIdplat;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "idcommande")
+    private Integer idcommande;
 
-    @Id
-    @Column(name = "client_idcli")
-    private Integer clientIdcli;
+    @Column(name = "reference", nullable = false, unique = true, length = 30)
+    private String reference;
+
+    @Column(name = "date_creation", nullable = false)
+    private LocalDateTime dateCreation;
+
+    @Column(name = "statut", nullable = false, length = 30)
+    private String statut;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "client_idcli", insertable = false, updatable = false)
+    @JoinColumn(name = "client_idcli", nullable = false)
     private Client client;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "plat_idplat", insertable = false, updatable = false)
-    private Plat plat;
+    @OneToMany(mappedBy = "commande", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<LigneCommande> lignes = new ArrayList<>();
 }

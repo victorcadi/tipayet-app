@@ -9,6 +9,7 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "plat")
@@ -25,8 +26,8 @@ public class Plat {
     @Column(name = "nom", length = 255)
     private String nom;
 
-    @Column(name = "prix")
-    private Double prix;
+    @Column(name = "prix", precision = 10, scale = 2)
+    private BigDecimal prix;
 
     @Column(name = "description")
     private String description;

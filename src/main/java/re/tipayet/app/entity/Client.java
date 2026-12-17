@@ -6,6 +6,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.OneToMany;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -30,4 +33,7 @@ public class Client {
 
     @Column(name = "telephone", length = 50)
     private String telephone;
+
+    @OneToMany(mappedBy = "client")
+    private List<Commande> commandes = new ArrayList<>();
 }
