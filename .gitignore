@@ -1,0 +1,71 @@
+# =====================================
+# Maven / Spring Boot
+# =====================================
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# =====================================
+# Fichiers sensibles
+# =====================================
+.env
+.env.*
+!.env.example
+
+# Configurations locales
+application-local.properties
+application-local.yml
+application-*.local.properties
+application-*.local.yml
+
+# =====================================
+# IDE
+# =====================================
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+.idea/
+.gigaide/
+*.iws
+*.iml
+*.ipr
+
+.nb-gradle/
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+
+.vscode/
+
+# =====================================
+# Java
+# =====================================
+*.class
+*.log
+hs_err_pid*
+*.hprof
+
+# =====================================
+# Données générées par l'application
+# =====================================
+/uploads/
+/storage/
+/backups/
+/exports/
+/data/
+/logs/
+
+# =====================================
+# Système d'exploitation
+# =====================================
+.DS_Store
+Thumbs.db
+Desktop.ini
